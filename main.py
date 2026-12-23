@@ -52,6 +52,10 @@ def validate(text=ENTRY):
         raise ValueError("entry must open in Santa's voice")
     if "Mrs. Claus" not in text or "cookie jar" not in text:
         raise ValueError("entry must name the cause of the mix-up")
+    # Both gifts must be named: the one that was asked for and the
+    # wrong one that showed up, or the excuse explains nothing.
+    if "toy truck" not in text:
+        raise ValueError("entry must name the gift that was asked for")
     if not text.endswith("live duck."):
         raise ValueError("entry must end on the wrong gift")
     return text
